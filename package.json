@@ -1,0 +1,45 @@
+{
+  "name": "pulsecore",
+  "private": true,
+  "packageManager": "bun@1.3.4",
+  "workspaces": [
+    "apps/mobile",
+    "apps/api",
+    "apps/mcp",
+    "packages/contracts",
+    "packages/agent-skill"
+  ],
+  "scripts": {
+    "preinstall": "bun scripts/enforce-bun.ts",
+    "start": "bun --env-file=.env.local apps/api/src/index.ts",
+    "dev": "bun --filter '*' dev",
+    "dev:all": "exec bun --env-file=.env.local scripts/dev-all.ts",
+    "dev:mobile": "bun --cwd apps/mobile ios",
+    "dev:mobile:metro": "bun --cwd apps/mobile start:dev-client",
+    "dev:mcp": "bun --env-file=.env.local --watch apps/mcp/src/index.ts",
+    "dev:server": "bun --env-file=.env.local --watch apps/api/src/index.ts",
+    "tunnel": "bun --env-file=.env.local scripts/tunnel.ts",
+    "dev:convex": "bunx convex dev",
+    "deploy:convex": "bunx convex deploy",
+    "maintenance:clear-plaintext-tokens": "bun scripts/convex-clear-plaintext-tokens.ts",
+    "deploy:check": "bun scripts/deploy-check.ts",
+    "testflight:check": "bun scripts/testflight-check.ts",
+    "deploy:railway:vars": "bun scripts/railway-set-vars.ts",
+    "deploy:railway": "bun scripts/railway-deploy.ts",
+    "docker:context:check": "bun scripts/docker-context-check.ts",
+    "secret:scan": "bun scripts/secret-scan.ts",
+    "release:status": "bun scripts/release-status.ts",
+    "release:ready:external": "bun --env-file=.env.local scripts/external-readiness.ts",
+    "preflight": "bun scripts/preflight.ts",
+    "smoke:local": "bun scripts/smoke-local.ts",
+    "smoke:deploy": "bun scripts/smoke-deploy.ts",
+    "test": "bun test scripts/external-readiness.test.ts scripts/release-status.test.ts scripts/smoke-deploy.test.ts apps/api/src/config.test.ts apps/api/src/fit-image.test.ts apps/api/src/logger.test.ts apps/api/src/upload-image.test.ts apps/api/src/widget-image-response.test.ts apps/mcp/src/hosted-generation.test.ts apps/mcp/src/logger.test.ts apps/mcp/src/template-renderer.test.ts apps/mcp/src/widget-upload-policy.test.ts packages/contracts/src/release.test.ts packages/contracts/src/widgets.test.ts apps/mobile/lib/onboarding-flow.test.ts apps/mobile/lib/prompt-copy-state.test.ts apps/mobile/lib/registration-session.test.ts apps/mobile/lib/widget-crypto.test.ts apps/mobile/lib/widget-draft.test.ts apps/mobile/lib/widget-native-refresh.test.ts apps/mobile/lib/widget-options.test.ts apps/mobile/lib/widget-target-api.test.ts apps/mobile/lib/widget-targets.test.ts",
+    "typecheck": "bun --filter '*' typecheck",
+    "typecheck:convex": "bunx tsc -p convex/tsconfig.json --noEmit",
+    "check": "bun run typecheck && bun run typecheck:convex",
+    "verify": "bun run secret:scan && bun run deploy:check && bun run docker:context:check && bun run testflight:check && bun run preflight && bun run check && bun run test"
+  },
+  "devDependencies": {
+    "convex": "^1.40.0"
+  }
+}

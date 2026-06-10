@@ -1,0 +1,30 @@
+node_modules/
+.DS_Store
+.env
+.env.local
+*.tsbuildinfo
+
+# Expo / React Native generated output
+.expo/
+apps/mobile/.expo/
+apps/mobile/ios/
+apps/mobile/android/
+apps/mobile/dist/
+apps/mobile/web-build/
+apps/mobile/expo-env.d.ts
+apps/mobile/.metro-health-check*
+.kotlin/
+*.orig.*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.pem
+docs/superpowers/
+
+# Native signing and local credentials
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+credentials.json

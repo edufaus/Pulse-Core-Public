@@ -1,0 +1,108 @@
+{
+  "expo": {
+    "name": "PulseCore",
+    "slug": "pulsecore",
+    "owner": "eduardfaus",
+    "version": "1.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "orientation": "portrait",
+    "scheme": "pulsecore",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.pulsecore.widgetsample",
+      "supportsTablet": true,
+      "infoPlist": {
+        "CFBundleDisplayName": "PulseCore",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "appleTeamId": "334LY3G5AU"
+    },
+    "plugins": [
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": true
+        }
+      ],
+      [
+        "expo-widgets",
+        {
+          "bundleIdentifier": "com.pulsecore.widgetsample.ExpoWidgetsTarget",
+          "groupIdentifier": "group.com.pulsecore.widgetsample",
+          "widgets": [
+            {
+              "name": "PulseCoreWidget",
+              "displayName": "PulseCore",
+              "description": "Show one of your PulseCore widgets. After adding, long-press → Edit Widget and type the Widget ID.",
+              "supportedFamilies": [
+                "systemSmall",
+                "systemMedium",
+                "systemLarge"
+              ],
+              "contentMarginsDisabled": true,
+              "configuration": {
+                "title": "PulseCore Widget",
+                "description": "Pick which PulseCore widget to show.",
+                "parameters": {
+                  "target": {
+                    "type": "string",
+                    "title": "Widget ID",
+                    "default": ""
+                  }
+                }
+              },
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium",
+                  "systemLarge"
+                ]
+              },
+              "android": null
+            },
+            {
+              "name": "PulseCoreReloadWidget",
+              "displayName": "Refresh PulseCore",
+              "description": "Tap to refresh all your PulseCore widgets right now.",
+              "supportedFamilies": [
+                "systemSmall"
+              ],
+              "contentMarginsDisabled": true,
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall"
+                ]
+              },
+              "android": null
+            }
+          ]
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "ExpoWidgetsTarget",
+                  "bundleIdentifier": "com.pulsecore.widgetsample.ExpoWidgetsTarget",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.pulsecore.widgetsample"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "projectId": "0cd8f1ea-c915-445c-b5a1-858dfc722452"
+      }
+    }
+  }
+}

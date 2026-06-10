@@ -1,0 +1,11 @@
+{
+  "name": "@pulsecore/agent-skill",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    "./prompts": "./prompts.ts"
+  },
+  "scripts": {
+    "typecheck": "bun --version >/dev/null"
+  }
+}

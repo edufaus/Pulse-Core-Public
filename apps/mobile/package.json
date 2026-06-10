@@ -1,0 +1,40 @@
+{
+  "name": "@pulsecore/mobile",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "packageManager": "bun@1.3.4",
+  "dependencies": {
+    "@clerk/clerk-expo": "^2.19.31",
+    "@expo/ui": "~56.0.15",
+    "@noble/ciphers": "^2.2.0",
+    "@pulsecore/agent-skill": "workspace:*",
+    "@pulsecore/contracts": "workspace:*",
+    "expo": "~56.0.8",
+    "expo-clipboard": "~56.0.4",
+    "expo-crypto": "~15.0.9",
+    "expo-file-system": "~56.0.7",
+    "expo-secure-store": "~15.0.7",
+    "expo-status-bar": "~56.0.4",
+    "expo-widgets": "~56.0.16",
+    "react": "19.2.3",
+    "react-dom": "^19.2.3",
+    "react-native": "0.85.3"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.2",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "preinstall": "bun ../../scripts/enforce-bun.ts",
+    "postinstall": "bun scripts/patch-expo-modules-jsi.js",
+    "start": "expo start --dev-client",
+    "ios": "expo run:ios",
+    "prebuild:ios": "expo prebuild --platform ios --clean",
+    "build:testflight": "eas build --platform ios --profile testflight",
+    "submit:testflight": "eas submit --platform ios --profile testflight --latest",
+    "start:dev-client": "expo start --dev-client",
+    "dev": "expo run:ios",
+    "typecheck": "tsc --noEmit"
+  },
+  "private": true
+}
